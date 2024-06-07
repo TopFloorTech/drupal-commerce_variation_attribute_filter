@@ -1,4 +1,8 @@
 <?php
+/**
+ * @file
+ * Contains hooks and functions.
+ */
 
 use Drupal\commerce_variation_attribute_filter\ProductVariationFilter;
 use Drupal\Core\Form\FormStateInterface;
@@ -6,8 +10,7 @@ use Drupal\Core\Form\FormStateInterface;
 /**
  * Implements hook_form_alter().
  */
-function commerce_variation_attribute_filter_form_commerce_order_item_add_to_cart_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
-{
+function commerce_variation_attribute_filter_form_commerce_order_item_add_to_cart_form_alter(&$form, FormStateInterface $form_state, $form_id) {
   $form['#process'][] = 'commerce_variation_attribute_filter_process';
 }
 
@@ -23,7 +26,7 @@ function commerce_variation_attribute_filter_process($element, FormStateInterfac
 /**
  * Implements hook_field_widget_form_alter().
  */
-function commerce_variation_attribute_filter_field_widget_form_alter(&$element, \Drupal\Core\Form\FormStateInterface $form_state, $context) {
+function commerce_variation_attribute_filter_field_widget_form_alter(&$element, FormStateInterface $form_state, $context) {
 
   /** @var \Drupal\Core\Field\FieldItemListInterface $field_items */
   $field_items = $context['items'];
