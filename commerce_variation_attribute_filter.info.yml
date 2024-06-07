@@ -1,9 +1,8 @@
 name: Commerce Variation Attribute Filter
 type: module
 description: 'Filters unavailable combinations of product variation attributes from Add to Cart forms.'
-version: 8.x-1.x
-core_version_requirement: ^8 || ^9
+core_version_requirement: ^8.8 || ^9 || ^10
 package: Commerce
 dependencies:
-  - commerce_product
-  - commerce_cart
+  - commerce_product:commerce_product
+  - commerce_cart:commerce_cart
