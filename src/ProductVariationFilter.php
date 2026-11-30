@@ -14,7 +14,7 @@ class ProductVariationFilter {
     $this->product = $product;
   }
 
-  public function getValidVariations(array $attributes = NULL) {
+  public function getValidVariations(?array $attributes = NULL) {
     $variations = $this->product->getVariations();
 
     if (!is_null($attributes)) {
@@ -31,11 +31,10 @@ class ProductVariationFilter {
       }
     }
 
-    $this->validVariations = $variations;
     return $variations;
   }
 
-  public function filterAttributes(array &$attributes = NULL) {
+  public function filterAttributes(?array &$attributes = NULL) {
     if (!is_null($attributes)) {
       foreach ($attributes as $attr_id => $field) {
         if (substr($attr_id, 0, 10) == 'attribute_' && isset($field['#options'])) {
@@ -75,7 +74,7 @@ class ProductVariationFilter {
     if ($variation->hasField($attr_id) && !$variation->get($attr_id)->isEmpty()) {
       $values = $variation->get($attr_id)->getValue();
 
-      foreach ($values as $delta => $item) {
+      foreach ($values as $item) {
         if ($item['target_id'] == $value_id) {
           return TRUE;
         }
